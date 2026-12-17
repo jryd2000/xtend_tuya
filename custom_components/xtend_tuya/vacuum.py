@@ -1,6 +1,7 @@
 """Support for Tuya Vacuums."""
 
 from __future__ import annotations
+from dataclasses import dataclass
 from typing import cast
 from tuya_device_handlers.definition.vacuum import (
     VacuumDefinition,
@@ -10,10 +11,6 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-
-from homeassistant.components.vacuum import (
-    StateVacuumEntityDescription,
-)
 
 from .multi_manager.multi_manager import (
     MultiManager,
@@ -27,6 +24,7 @@ from .entity import (
 )
 from .ha_tuya_integration.tuya_integration_imports import (
     TuyaVacuumEntity,
+    TuyaVacuumEntityDescription,
 )
 
 CHARGE_DPCODE = (XTDPCode.SWITCH_CHARGE,)
@@ -38,7 +36,8 @@ STATUS_DPCODE = (XTDPCode.STATUS,)
 SWITCH_DPCODE = (XTDPCode.POWER_GO,)
 
 
-class XTVacuumEntityDescription(StateVacuumEntityDescription, frozen_or_thawed=True):
+@dataclass(frozen=True)
+class XTVacuumEntityDescription(TuyaVacuumEntityDescription):
     def get_entity_instance(
         self,
         device: XTDevice,
